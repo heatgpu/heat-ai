@@ -13,7 +13,7 @@ MCP endpoint (Streamable HTTP):
 https://api.heatgpu.com/heat-ai/mcp
 ```
 
-- **claude.ai / Claude Desktop**: Settings → Connectors → add custom connector → paste the URL. Log in with your email (one-time link, no password).
+- **claude.ai / Claude Desktop**: Settings → Connectors → add custom connector → paste the URL. Log in with your email (6-digit code sent by email, no password).
 - **Claude Code**:
 
 ```bash
