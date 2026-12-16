@@ -1,11 +1,68 @@
-# HEAT AI — a free GPU for your Claude / あなたのClaudeに、無料のGPUを
+# Heat MCP servers for Claude / Claudeに、仕事道具を。
+
+Heat Inc. (Kanagawa, Japan) runs two remote MCP servers. They have separate sign-ups and separate free terms.
+
+Heat株式会社が運営する、Claudeにつなぐツールです。2つあり、登録と無料の条件は別々です。
+
+| | [Heat GPU Cloud](#heat-gpu-cloud) | [HEAT AI](#heat-ai) |
+|---|---|---|
+| Endpoint | `https://api.heatgpu.com/mcp` | `https://api.heatgpu.com/heat-ai/mcp` |
+| What it does | Images, Japanese law search, tax and due-date math, site checks, 3D files | Images, background removal |
+| Free terms | ¥500 of credit (100 images), once per person, valid 14 days, no card | 10 images and 20 background removals a day |
+
+## Heat GPU Cloud
+
+### Connect / つなぎ方
+
+1. Register and fill in your user info (country of residence and terms): https://heatgpu.com/claude/?utm_source=github&utm_medium=listing&utm_campaign=gh_readme
+2. Issue a key (`hgc_…`) in the console. It is shown only once.
+3. Run this in your terminal (Claude Code):
+
+```bash
+claude mcp add --transport http heat-gpu https://api.heatgpu.com/mcp \
+  --header "Authorization: Bearer hgc_YOUR_KEY"
+```
+
+For Claude Desktop and claude.ai, see the docs (Japanese): https://heatgpu.com/docs/
+
+### Tools
+
+| Group | Tools |
+|---|---|
+| Images / 画像生成 | `generate_image` `get_job` `get_balance` `list_menu` |
+| Billing math / 請求・支払計算 | `calc_consumption_tax` `calc_withholding_tax` `calc_payment_date` `check_business_day` `list_japan_holidays` `check_invoice_number` |
+| Japanese law / 法令検索 | `law_search` `law_get` |
+| Public data / データ検索 | `data_domains` `data_search` `data_get` |
+| Photo and site checks / 画像・サイト点検 | `analyze_frame` `compare_frames` `check_url` `check_links` `check_file` `make_report` |
+| 3D files / 3Dデータ | `mesh_stats` `convert_mesh` `estimate_dimensions` `verify_against_measurement` `process_point_cloud` |
+
+`check_invoice_number` checks the format only, not whether the number is registered.
+
+### Try asking / 頼み方の例
+
+- 「Heatで、白い大理石の上の香水瓶の画像を作って」
+- 「著作権の法令を検索して、上位3件を表で教えて」
+- 「このSTLの寸法と体積を測って」
+- 「月末締め翌月末払いだと、支払日はいつ？」
+
+### Price / 料金
+
+- Images: ¥5 each, tax included. Failed jobs are refunded automatically.
+- Free credit: ¥500 (100 images) after you register and fill in your user info. Once per person, valid 14 days, no card needed.
+- The billing, law, check and 3D tools are free for now, with daily limits.
+
+登録して利用者情報を入れると、¥500分（画像100枚）が無料です。1人1回・14日間有効・カード登録は不要です。
+
+Prompts written in Japanese are translated to English by an external AI service, so leave out personal or confidential information.
+
+## HEAT AI
 
 HEAT AI is a remote MCP server (and HTTPS API) for **image generation** and **background removal**.
 It runs on one RTX 4090 we own in Japan, shared by everyone through a single queue. Free, no ads, no watermark.
 
 日本にある自社のGPU（RTX 4090）を、みんなで1本の順番待ちとして共有するMCPサーバー（とHTTPS API）です。画像生成と背景透過を、Claudeに頼むだけで使えます。無料・広告なし・透かしなし。
 
-## Connect / つなぎ方
+### Connect / つなぎ方
 
 MCP endpoint (Streamable HTTP):
 
@@ -24,7 +81,7 @@ Then run `/mcp`, pick `heat-ai`, and log in.
 
 - **Clients that can't open a login page**: issue a key (`hai_…`) in the dashboard and send it as `Authorization: Bearer hai_…`.
 
-## Tools
+### Tools
 
 | Tool | What it does |
 |---|---|
@@ -34,7 +91,7 @@ Then run `/mcp`, pick `heat-ai`, and log in.
 | `get_job` | Fetch a result that did not finish in time |
 | `get_usage` | Plan, today's remaining count, queue status |
 
-## Limits / 無料枠
+### Limits / 無料枠
 
 | | Free |
 |---|---|
@@ -45,13 +102,13 @@ Then run `/mcp`, pick `heat-ai`, and log in.
 
 PRIORITY (¥1,500 / month) changes only the queue order when the GPU is busy. Tools, limits and quality are the same.
 
-## Notes
+### Notes
 
 - Non-English prompts are translated to English with the OpenAI API before image generation.
 - Cannot generate: real people's names, logo imitation, sexual content.
 - Models: FLUX.1 [schnell] and IS-Net (both Apache-2.0).
 
-## Links
+### Links
 
 - Connect guide: https://heatgpu.com/heat-ai/en/claude/?utm_source=github&utm_medium=listing&utm_campaign=gh_readme
 - 日本語: https://heatgpu.com/heat-ai/ja/claude/?utm_source=github&utm_medium=listing&utm_campaign=gh_readme
