@@ -7,7 +7,7 @@ Heat株式会社が運営する、Claudeにつなぐツールです。2つあり
 | | [Heat GPU Cloud](#heat-gpu-cloud) | [HEAT AI](#heat-ai) |
 |---|---|---|
 | Endpoint | `https://api.heatgpu.com/mcp` | `https://api.heatgpu.com/heat-ai/mcp` |
-| What it does | Images, Japanese law search, tax and due-date math, site checks, 3D files | Images, background removal |
+| What it does | Images, Japanese law and school search, tax and due-date math, site checks, 3D files | Images, background removal |
 | Free terms | ¥500 of credit (100 images), once per person, valid 14 days, no card | 10 images and 20 background removals a day |
 
 ## Heat GPU Cloud
@@ -32,6 +32,7 @@ For Claude Desktop and claude.ai, see the docs (Japanese): https://heatgpu.com/d
 | Images / 画像生成 | `generate_image` `get_job` `get_balance` `list_menu` |
 | Billing math / 請求・支払計算 | `calc_consumption_tax` `calc_withholding_tax` `calc_payment_date` `check_business_day` `list_japan_holidays` `check_invoice_number` |
 | Japanese law / 法令検索 | `law_search` `law_get` |
+| Schools in Japan / 学校検索 | `school_search` `school_get` |
 | Public data / データ検索 | `data_domains` `data_search` `data_get` |
 | Photo and site checks / 画像・サイト点検 | `analyze_frame` `compare_frames` `check_url` `check_links` `check_file` `make_report` |
 | 3D files / 3Dデータ | `mesh_stats` `convert_mesh` `estimate_dimensions` `verify_against_measurement` `process_point_cloud` |
@@ -43,13 +44,14 @@ For Claude Desktop and claude.ai, see the docs (Japanese): https://heatgpu.com/d
 - 「Heatで、白い大理石の上の香水瓶の画像を作って」
 - 「著作権の法令を検索して、上位3件を表で教えて」
 - 「このSTLの寸法と体積を測って」
-- 「月末締め翌月末払いだと、支払日はいつ？」
+- 「12月17日の請求書、月末締め翌月末払いだと支払日はいつ？」
 
 ### Price / 料金
 
 - Images: ¥5 each, tax included. Failed jobs are refunded automatically.
 - Free credit: ¥500 (100 images) after you register and fill in your user info. Once per person, valid 14 days, no card needed.
-- The billing, law, check and 3D tools are free for now, with daily limits.
+- Law and school search: 1,000 calls a day for free, resetting at 9:00 JST. Beyond that it is ¥1 per call, only if you turn it on in the console and have bought credit before.
+- The billing, check and 3D tools are free for now, with daily limits.
 
 登録して利用者情報を入れると、¥500分（画像100枚）が無料です。1人1回・14日間有効・カード登録は不要です。
 
