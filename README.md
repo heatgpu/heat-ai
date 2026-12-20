@@ -47,7 +47,7 @@ We are not trying to simply hold a huge number of records. We care about accurac
 
 日本中の公的なデータを集めています。ただ、件数を持つことが目的ではありません。正確さ、いつの時点のデータか分かること、出どころが確かなこと、誰でもすぐ見られること。データの量だけではなく、質でも勝負します。
 
-Today: law amendment histories 3,015 / schools 51,518 (FY2023 edition) / station ridership 7,778 stations (up to FY2024) / land prices for 1,558 municipalities (2026) / companies 37,093. Not guaranteed by the government. Found a mistake? https://data.heatgpu.com/report/
+Today: law amendment histories 3,015 / schools 51,518 (FY2023 edition) / station ridership 7,778 stations (up to FY2024) / land prices for 1,558 municipalities (2026) / companies 35,980. Not guaranteed by the government. Found a mistake? https://data.heatgpu.com/report/
 
 ### Try asking / 頼み方の例
 
