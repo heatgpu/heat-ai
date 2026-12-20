@@ -14,7 +14,7 @@ Heat株式会社が運営する、Claudeにつなぐツールです。2つあり
 
 ### Connect / つなぎ方
 
-1. Register and fill in your user info (country of residence and terms): https://heatgpu.com/claude/?utm_source=github&utm_medium=listing&utm_campaign=gh_readme
+1. Register and fill in your user info (country of residence and terms): https://heatgpu.com/connect/?utm_source=github&utm_medium=listing&utm_campaign=gh_readme
 2. Issue a key (`hgc_…`) in the console. It is shown only once.
 3. Run this in your terminal (Claude Code):
 
@@ -38,6 +38,16 @@ For Claude Desktop and claude.ai, see the docs (Japanese): https://heatgpu.com/d
 | 3D files / 3Dデータ | `mesh_stats` `convert_mesh` `estimate_dimensions` `verify_against_measurement` `process_point_cloud` |
 
 `check_invoice_number` checks the format only, not whether the number is registered.
+
+### HEAT Data / 公的データのサイト
+
+We also run HEAT Data, a site where we organize Japan's public data with the source written on every page: https://data.heatgpu.com/
+
+We are not trying to simply hold a huge number of records. We care about accuracy, about showing when each number is from, about a source you can check, and about pages anyone can open without signing up. A station page whose line no longer exists says so in its first sentence, so an old number is not read as today's.
+
+日本中の公的なデータを集めています。ただ、件数を持つことが目的ではありません。正確さ、いつの時点のデータか分かること、出どころが確かなこと、誰でもすぐ見られること。データの量だけではなく、質でも勝負します。
+
+Today: law amendment histories 3,015 / schools 51,518 (FY2023 edition) / station ridership 7,778 stations (up to FY2024) / land prices for 1,558 municipalities (2026) / companies 37,093. Not guaranteed by the government. Found a mistake? https://data.heatgpu.com/report/
 
 ### Try asking / 頼み方の例
 
