@@ -67,6 +67,18 @@ Today: law amendment histories 3,015 / schools 51,518 (FY2023 edition) / station
 
 Prompts written in Japanese are translated to English by an external AI service, so leave out personal or confidential information.
 
+### GPU marketplace / GPUの売り場
+
+Pick a machine and make images one at a time, or list the NVIDIA GPU in your own PC.
+
+- Buy: today it lists Heat's own RTX 4090 (24GB) at ¥5 per image. Failed images are refunded automatically.
+- Sell: the fee is 20%, charged only when an image sells. You set the price, ¥1 to ¥500 per image. You need an NVIDIA GPU with 12GB or more of memory and 45GB of free disk.
+- Sellers agree not to save or publish the prompts and images they receive.
+
+機械を選んで、画像を1枚から作れます。自分のPCのGPUを出品することもできます。売れた時だけ、手数料20%。値段は1枚1〜500円で決められます。
+
+https://heatgpu.com/market/gpu/?utm_source=github&utm_medium=listing&utm_campaign=gh_readme_market
+
 ## HEAT AI
 
 HEAT AI is a remote MCP server (and HTTPS API) for **image generation** and **background removal**.
