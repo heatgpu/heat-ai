@@ -71,11 +71,13 @@ Prompts written in Japanese are translated to English by an external AI service,
 
 Pick a machine and make images one at a time, or list the NVIDIA GPU in your own PC.
 
-- Buy: today it lists Heat's own RTX 4090 (24GB) at ¥5 per image. Failed images are refunded automatically.
-- Sell: the fee is 20%, charged only when an image sells. You set the price, ¥1 to ¥500 per image. You need an NVIDIA GPU with 12GB or more of memory and 45GB of free disk.
+- Buy: Heat's own RTX 4090 (24GB) is free. One job at a time (you can wait in the queue). Only when it is busy, images past 10 in a day are accepted after a short wait.
+- Sell: the fee is 20%, charged only when an image sells. Seller payouts have not started yet. You set the price, ¥1 to ¥500 per image. You need an NVIDIA GPU with 12GB or more of memory and 45GB of free disk.
 - Sellers agree not to save or publish the prompts and images they receive.
 
-機械を選んで、画像を1枚から作れます。自分のPCのGPUを出品することもできます。売れた時だけ、手数料20%。値段は1枚1〜500円で決められます。
+機械を選んで、画像を1枚から作れます。自分のPCのGPUを出品することもできます。売れた時だけ、手数料20%。値段は1枚1〜500円で決められます。出品者への支払いは、まだ始まっていません。
+
+Heat の RTX 4090 は無料です。同時に1件まで（並んで待つのはできます）。混んでいる時だけ、その日に10枚を超える分は、少し待ってからの受付になります。
 
 https://heatgpu.com/market/gpu/?utm_source=github&utm_medium=listing&utm_campaign=gh_readme_market
 
