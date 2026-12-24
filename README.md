@@ -7,8 +7,8 @@ Heat株式会社が運営する、Claudeにつなぐツールです。2つあり
 | | [Heat GPU Cloud](#heat-gpu-cloud) | [HEAT AI](#heat-ai) |
 |---|---|---|
 | Endpoint | `https://api.heatgpu.com/mcp` | `https://api.heatgpu.com/heat-ai/mcp` |
-| What it does | Images, Japanese law and school search, tax and due-date math, site checks, 3D files | Images, background removal |
-| Free terms | ¥500 of credit (100 images), once per person, valid 14 days, no card | 10 images and 20 background removals a day |
+| What it does | Images, Japanese law and school search, tax and due-date math, site checks, 3D files | Images, background removal, transcription, subtitles, document reading |
+| Free terms | ¥500 of credit (100 images), once per person, valid 14 days, no card | 10 images, 20 background removals, 3 transcriptions, 3 subtitle jobs and 20 documents a day |
 
 ## Heat GPU Cloud
 
@@ -81,10 +81,10 @@ https://heatgpu.com/market/gpu/?utm_source=github&utm_medium=listing&utm_campaig
 
 ## HEAT AI
 
-HEAT AI is a remote MCP server (and HTTPS API) for **image generation** and **background removal**.
+HEAT AI is a remote MCP server (and HTTPS API) for **image generation**, **background removal**, **transcription**, **subtitles** and **document reading**.
 It runs on one RTX 4090 we own in Japan, shared by everyone through a single queue. Free, no ads, no watermark.
 
-日本にある自社のGPU（RTX 4090）を、みんなで1本の順番待ちとして共有するMCPサーバー（とHTTPS API）です。画像生成と背景透過を、Claudeに頼むだけで使えます。無料・広告なし・透かしなし。
+日本にある自社のGPU（RTX 4090）を、みんなで1本の順番待ちとして共有するMCPサーバー（とHTTPS API）です。画像生成・背景透過・文字起こし・字幕・文書の読み取りを、Claudeに頼むだけで使えます。無料・広告なし・透かしなし。
 
 ### Connect / つなぎ方
 
@@ -110,8 +110,11 @@ Then run `/mcp`, pick `heat-ai`, and log in.
 | Tool | What it does |
 |---|---|
 | `generate_image` | Text → image (FLUX.1 [schnell]). Returns preview + full-size PNG URL |
-| `create_upload_link` | One-time upload page (valid 30 min) |
+| `create_upload_link` | One-time upload page (valid 30 min). `kind`: image / media / document |
 | `remove_background` | Background removal (IS-Net), full-size transparent PNG |
+| `transcribe` | Audio / video → text (Whisper large-v3), up to 2 hours and 300 MB |
+| `make_subtitles` | SRT / VTT files and a subtitled video, up to 30 minutes |
+| `read_document` | PDF / Word / PowerPoint / Excel → Markdown and JSON, up to 30 MB. Scanned-only files can't be read |
 | `get_job` | Fetch a result that did not finish in time |
 | `get_usage` | Plan, today's remaining count, queue status |
 
@@ -121,21 +124,25 @@ Then run `/mcp`, pick `heat-ai`, and log in.
 |---|---|
 | Images | 10 / day |
 | Background removal | 20 / day |
+| Transcription | 3 / day |
+| Subtitles | 3 / day |
+| Document reading | 20 / day |
 | Result storage | 24 hours |
-| Uploaded images | deleted right after processing; never used for AI training |
+| Uploaded files | deleted right after processing; never used for AI training |
 
-PRIORITY (¥1,500 / month) changes only the queue order when the GPU is busy. Tools, limits and quality are the same.
+Two plans: Free and PRIORITY. The only difference is queue order when the GPU is busy. Tools, limits and quality are the same.
 
 ### Notes
 
 - Non-English prompts are translated to English with the OpenAI API before image generation.
 - Cannot generate: real people's names, logo imitation, sexual content.
-- Models: FLUX.1 [schnell] and IS-Net (both Apache-2.0).
+- Transcription, subtitles and document reading run on our own GPU and servers and are not sent to other AI services.
+- Models: FLUX.1 [schnell] and IS-Net (both Apache-2.0), Whisper large-v3 (MIT).
 
 ### Links
 
-- Connect guide: https://heatgpu.com/heat-ai/en/claude/?utm_source=github&utm_medium=listing&utm_campaign=gh_readme
-- 日本語: https://heatgpu.com/heat-ai/ja/claude/?utm_source=github&utm_medium=listing&utm_campaign=gh_readme
+- Connect guide: https://heatgpu.com/heat-ai/en/claude/?utm_source=github&utm_medium=listing&utm_campaign=mau_gh_1224
+- 日本語: https://heatgpu.com/heat-ai/ja/claude/?utm_source=github&utm_medium=listing&utm_campaign=mau_gh_1224
 - Transparency report (live usage/cost): https://heatgpu.com/heat-ai/ja/transparency/
 
 Operated by Heat Inc. (Kanagawa, Japan).
