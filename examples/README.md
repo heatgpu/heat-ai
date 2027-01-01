@@ -27,6 +27,27 @@ It needs closed outlines and a plain background: a gap lets the fill leak into t
 
 線が閉じていて、地が無地の絵だけで使えます。緑を使っている絵なら、`GREEN` を別の色にしてください。
 
+## `check_transparent.py`: is that PNG really transparent? / その PNG、本当に透明？
+
+Image models can return a white box, or a checkerboard painted into the picture, when asked for a "transparent background". This script tells the cases apart.
+
+画像 AI に「背景は透明で」と頼むと、白い四角や、市松模様を描いた絵が返る事があります。本当に透明かを見分けます。
+
+```
+pip install pillow numpy
+python check_transparent.py picture.png
+```
+
+| File / ファイル | Output / 出力 |
+|---|---|
+| Real cutout / 透過 PNG | `transparent: 98% of pixels are see-through` |
+| Saved on white / 白で保存 | `NOT transparent: solid background, about (255, 255, 255)` |
+| Painted checkerboard / 描かれた市松模様 | `NOT transparent: the checkerboard is painted into the picture` |
+
+Limits: the checkerboard test misses a board that was resized or drawn in perspective. It still says "NOT transparent", just without the reason. Tested on 7 sample files.
+
+限界：縮小した市松模様や、斜めに描かれた市松模様は、市松とは見分けられません（「透明ではない」とは出ます）。見本の7ファイルで確かめました。
+
 Try the background remover in the browser (20 images a day, free, login required) / ブラウザで試す（1日20枚まで無料・ログインが必要）:
 
 - https://heatgpu.com/heat-ai/en/make/?utm_source=github&utm_medium=listing&utm_campaign=mau_gh_1230
